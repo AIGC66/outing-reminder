@@ -1,1 +1,1 @@
-{"apkUrl":"https://github.com/AIGC66/outing-reminder/releases/download/v2.0/outing-reminder-v2.0.apk","changelog":"彻底重构：Jetpack Compose + Kyant Backdrop 原库液态玻璃","versionCode":9,"versionName":"2.0"}
+{"apkUrl":"https://github.com/AIGC66/outing-reminder/releases/download/v2.0.1/outing-reminder-v2.0.1.apk","changelog":"修小米 11 等 2K 高分屏一打开就闪退：模糊半径钳到 25px；新增闪退日志（写进下载文件夹）","versionCode":10,"versionName":"2.0.1"}

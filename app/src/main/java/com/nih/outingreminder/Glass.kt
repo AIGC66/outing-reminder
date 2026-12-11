@@ -29,6 +29,7 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.kyant.backdrop.Backdrop
+import com.kyant.backdrop.BackdropEffectScope
 import com.kyant.backdrop.backdrops.LayerBackdrop
 import com.kyant.backdrop.backdrops.layerBackdrop
 import com.kyant.backdrop.backdrops.rememberCombinedBackdrop
@@ -81,6 +82,15 @@ fun GlowBackground(modifier: Modifier = Modifier) {
     }
 }
 
+/**
+ * 安全模糊：RenderEffect 的模糊半径在部分实现/文档里上限是 25px；
+ * 小米 11 这种 2K 高分屏（密度约 3.2）上 8dp ≈ 25.7px 会超限，超了直接闪退。
+ * 钳到 25px，视觉上和 8dp 几乎没区别。
+ */
+private fun BackdropEffectScope.safeBlur(radiusDp: Float) {
+    blur(minOf(radiusDp.dp.toPx(), 25f))
+}
+
 /** 通用玻璃卡：RoundedRectangle(28dp)，vibrancy + blur(8dp) + lens(16dp, 32dp)。 */
 @Composable
 fun LiquidGlassCard(
@@ -97,7 +107,7 @@ fun LiquidGlassCard(
                 shape = { RoundedRectangle(cornerRadius) },
                 effects = {
                     vibrancy()
-                    blur(8f.dp.toPx())
+                    safeBlur(8f)
                     lens(16f.dp.toPx(), 32f.dp.toPx())
                 },
                 onDrawSurface = { drawRect(surfaceColor) }
@@ -127,7 +137,7 @@ fun LiquidFab(
                 shape = { Capsule() },
                 effects = {
                     vibrancy()
-                    blur(2f.dp.toPx())
+                    safeBlur(2f)
                     lens(12f.dp.toPx(), 24f.dp.toPx())
                 },
                 onDrawSurface = {
@@ -164,7 +174,7 @@ fun LiquidNavBar(
                 shape = { Capsule() },
                 effects = {
                     vibrancy()
-                    blur(8f.dp.toPx())
+                    safeBlur(8f)
                     lens(24f.dp.toPx(), 24f.dp.toPx())
                 },
                 onDrawSurface = { drawRect(Color(0xFFFAFAFA).copy(alpha = 0.4f)) }
@@ -192,7 +202,7 @@ fun LiquidSelectedPill(
                 shape = { Capsule() },
                 effects = {
                     vibrancy()
-                    blur(8f.dp.toPx())
+                    safeBlur(8f)
                     lens(10f.dp.toPx(), 14f.dp.toPx(), chromaticAberration = true)
                 },
                 highlight = { Highlight.Default },
@@ -271,7 +281,7 @@ fun LiquidToggle(
                     shape = { Capsule() },
                     effects = {
                         vibrancy()
-                        blur(2f.dp.toPx())
+                        safeBlur(2f)
                         lens(10f.dp.toPx(), 14f.dp.toPx(), chromaticAberration = true)
                     },
                     highlight = { Highlight.Default },

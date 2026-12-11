@@ -2,7 +2,32 @@
 
 包名：`com.nih.outingreminder`　应用名：出门物品提醒
 targetSdk 34 / compileSdk 34 / minSdk 21，目标平台 Android 14，旧机（API 21+）仍可安装。
-当前版本：**v1.5（versionCode 6）**，设计方案见 `~/workspace/your_files/出门提醒-UI设计方案.md`（文末 v1.5 附录）。
+当前版本：**v1.6（versionCode 7）**，设计方案见 `~/workspace/your_files/出门提醒-UI设计方案.md`（文末 v1.6 附录）。
+
+## v1.6 改动：圆形加号改到底部导航正中间
+
+只改 FAB 位置，不改功能和样式：
+
+- FAB（`btn_add_fab`，56dp 圆形、玻璃 `fab_bg`、白色 + 号 28sp）
+  从“导航上方底部中间”改到“嵌在导航正中间”：底导航改成 72dp 高的
+  `RelativeLayout`，左右两个导航按钮各占一侧、中间留 72dp 空位，FAB
+  `layout_centerInParent`，垂直与导航居中对齐，夹在“清单”和“提醒”之间；
+  FAB elevation 10dp，高于导航的 8dp，不被导航底色盖住；两侧各留 8dp 间隙，
+  不挤、不挡。导航按钮仍是“清单 / 提醒”，各 48dp 高、选中态不变。
+- 撤销条冲突处理跟着改：撤销条在导航上方（marginBottom 104dp），导航顶边在
+  88dp 处，FAB 在导航内（距底 24–80dp），两者不再同一高度，所以 v1.5 那套
+  “删除时收起 FAB、消失后再恢复”的 `restoreFab()` 逻辑已删掉——删除时 FAB
+  保持可见，删除撤销功能本身不变（5 秒内点“撤销”恢复）。
+- 页面切换逻辑不变：清单页显示 FAB，提醒页隐藏 FAB、导航仍显示。
+  点 FAB 的行为不变：轻微弹性缩放 + 打开添加物品 Bottom Sheet。
+- **Release 说明**：Release v1.5 已于 2026-12-11 发布
+  （https://github.com/AIGC66/outing-reminder/releases/tag/v1.5，
+  附件 outing-reminder-v1.5.apk），远程更新链路已打通；
+  但 MCP 没有创建 Release / 上传附件的工具，所以 Release v1.6 还没建，
+  App 内更新要等 Release v1.6 发布后才能收到 v1.6，v1.6 本身仍需手动装一次。
+  仓库根目录 `version.json` 已更新为 versionCode 7 / versionName 1.6，
+  apkUrl 指向 `releases/download/v1.6/outing-reminder-v1.6.apk`（英文文件名，
+  中文名在 GitHub 网页上传会被改成 default.apk）。
 
 ## v1.5 改动：圆形加号改到底部中间
 

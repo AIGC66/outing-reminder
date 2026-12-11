@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 出门提醒 v1.5 · 薄荷绿 + Liquid Glass
-     v1.5：FAB 从右下角改到底部中间（bottom|center_horizontal，marginBottom 96dp 不变，
-     仍悬于底导航之上）；撤销条出现时暂时收起 FAB，撤销条消失后恢复，优先保证撤销条可见。
-     结构：薄荷光晕装饰层 → 清单页 / 提醒页（双页）→ 删除撤销条 → 悬浮玻璃底导航 → 玻璃 FAB
+<!-- 出门提醒 v1.6 · 薄荷绿 + Liquid Glass
+     v1.6：FAB 从“导航上方底部中间”改到“嵌在导航正中间”，夹在清单 / 提醒之间
+     （RelativeLayout 底导航 72dp，左右按钮各占一侧、中间留 72dp 空位，56dp 的
+     玻璃 FAB layout_centerInParent；撤销条在导航上方 104dp，与 FAB 不再同高，
+     删除时不再收起 FAB）。
+     结构：薄荷光晕装饰层 → 清单页 / 提醒页（双页）→ 删除撤销条 → 悬浮玻璃底导航
+     （清单 / + / 提醒）
      底部导航只设两个真实入口（清单 / 提醒），不为视觉加无意义页面。
      玻璃只用于顶栏、进度卡、底导航、FAB、弹窗；清单主体保持白卡高可读。 -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -606,7 +609,7 @@
                         android:id="@+id/tv_update_version"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="当前版本：1.5"
+                        android:text="当前版本：1.6"
                         android:textColor="@color/text"
                         android:textSize="14sp" />
 
@@ -672,55 +675,65 @@
             android:textStyle="bold" />
     </LinearLayout>
 
-    <!-- 悬浮式玻璃底导航：清单 / 提醒 -->
-    <LinearLayout
+    <!-- 悬浮式玻璃底导航：清单 / + / 提醒 —— v1.6：FAB 嵌在导航正中间 -->
+    <RelativeLayout
         android:id="@+id/bottom_nav"
         android:layout_width="match_parent"
-        android:layout_height="64dp"
+        android:layout_height="72dp"
         android:layout_gravity="bottom"
         android:layout_marginLeft="16dp"
         android:layout_marginRight="16dp"
         android:layout_marginBottom="16dp"
         android:background="@drawable/glass_nav_bg"
-        android:elevation="8dp"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingLeft="8dp"
-        android:paddingRight="8dp">
+        android:elevation="8dp">
 
-        <Button
-            android:id="@+id/btn_nav_list"
-            style="@style/NavButton"
-            android:layout_width="0dp"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="48dp"
-            android:layout_weight="1"
-            android:background="@drawable/nav_selected_bg"
-            android:contentDescription="清单页"
-            android:text="≡  清单"
-            android:textColor="@color/primary" />
+            android:layout_centerVertical="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="8dp"
+            android:paddingRight="8dp">
 
+            <Button
+                android:id="@+id/btn_nav_list"
+                style="@style/NavButton"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:background="@drawable/nav_selected_bg"
+                android:contentDescription="清单页"
+                android:text="≡  清单"
+                android:textColor="@color/primary" />
+
+            <!-- 中间留 72dp 空位给 56dp 的 FAB，两侧各留 8dp 间隙，不挤不挡 -->
+            <View
+                android:layout_width="72dp"
+                android:layout_height="1dp" />
+
+            <Button
+                android:id="@+id/btn_nav_reminder"
+                style="@style/NavButton"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:contentDescription="提醒页"
+                android:text="◷  提醒" />
+        </LinearLayout>
+
+        <!-- 玻璃 FAB：添加物品，56dp 圆形，导航正中间，垂直与导航居中对齐 -->
         <Button
-            android:id="@+id/btn_nav_reminder"
-            style="@style/NavButton"
-            android:layout_width="0dp"
-            android:layout_height="48dp"
-            android:layout_weight="1"
-            android:contentDescription="提醒页"
-            android:text="◷  提醒" />
-    </LinearLayout>
-
-    <!-- 玻璃 FAB：添加物品，56dp 圆形，底部正中间，悬于底导航之上 -->
-    <Button
-        android:id="@+id/btn_add_fab"
-        android:layout_width="56dp"
-        android:layout_height="56dp"
-        android:layout_gravity="bottom|center_horizontal"
-        android:layout_marginBottom="96dp"
-        android:background="@drawable/fab_bg"
-        android:contentDescription="添加物品"
-        android:elevation="6dp"
-        android:text="+"
-        android:textColor="#FFFFFF"
-        android:textSize="28sp" />
+            android:id="@+id/btn_add_fab"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:layout_centerInParent="true"
+            android:background="@drawable/fab_bg"
+            android:contentDescription="添加物品"
+            android:elevation="10dp"
+            android:text="+"
+            android:textColor="#FFFFFF"
+            android:textSize="28sp" />
+    </RelativeLayout>
 
 </FrameLayout>

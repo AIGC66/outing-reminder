@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v1.3 · 断开 WiFi 强提醒全屏弹窗：深绿底白字，大字标题 + 还差数 + 未带清单（可直接勾选）
+     + 两个大按钮；全部带齐后显示完成态。触控区 ≥48dp。 -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#1E5C43"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:id="@+id/tv_alert_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="出门前检查一下！"
+            android:textColor="#FFFFFF"
+            android:textSize="30sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="WiFi 已断开，你可能要出门了"
+            android:textColor="#CCFBF1"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/tv_alert_remaining"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="还差 0 样没带"
+            android:textColor="#FFFFFF"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tv_alert_done"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="✓ 全部带齐，可以出门了"
+            android:textColor="#99F6E4"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="还没带的物品，点一下就能勾上："
+            android:textColor="#CCFBF1"
+            android:textSize="14sp" />
+
+        <LinearLayout
+            android:id="@+id/alert_list_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/glass_card_bg"
+            android:orientation="vertical"
+            android:padding="12dp" />
+
+        <Button
+            android:id="@+id/btn_alert_done"
+            style="@style/ActionButton"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="24dp"
+            android:text="都带齐了，知道了" />
+
+        <Button
+            android:id="@+id/btn_alert_open_list"
+            style="@style/TextButton"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="8dp"
+            android:text="查看清单"
+            android:textColor="#FFFFFF" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="稍后可在提醒页关闭此功能"
+            android:textColor="#99F6E4"
+            android:textSize="13sp" />
+
+    </LinearLayout>
+</ScrollView>

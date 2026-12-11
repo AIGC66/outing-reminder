@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v1.4 · 远程更新下载目录声明：只开放 getExternalFilesDir("updates") -->
+<paths>
+    <external-files-path name="updates" path="updates/" />
+</paths>

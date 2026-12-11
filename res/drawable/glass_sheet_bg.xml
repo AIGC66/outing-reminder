@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 玻璃 Bottom Sheet：上圆角 24dp；面板需高可读，白色 95%，描边白色 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <corners android:topLeftRadius="24dp" android:topRightRadius="24dp" android:bottomLeftRadius="0dp" android:bottomRightRadius="0dp" />
+    <solid android:color="#F2FFFFFF" />
+    <stroke android:width="1dp" android:color="@color/glass_stroke" />
+</shape>

@@ -1,0 +1,725 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 出门提醒 v1.2 · 薄荷绿 + Liquid Glass
+     结构：薄荷光晕装饰层 → 清单页 / 提醒页（双页）→ 删除撤销条 → 悬浮玻璃底导航 → 玻璃 FAB
+     底部导航只设两个真实入口（清单 / 提醒），不为视觉加无意义页面。
+     玻璃只用于顶栏、进度卡、底导航、FAB、弹窗；清单主体保持白卡高可读。 -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg">
+
+    <!-- 薄荷光晕装饰层：API 31+ 用 RenderEffect 真实模糊（FrostedGlowView），
+         API 30 及以下画纯色低透明度光晕；玻璃组件从其上透出层次，不干扰文字 -->
+    <com.nih.outingreminder.FrostedGlowView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- 双页容器 -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:paddingLeft="20dp"
+        android:paddingRight="20dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="112dp">
+
+        <!-- ============ 清单页 ============ -->
+        <ScrollView
+            android:id="@+id/page_list"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- 顶部玻璃区：问候 + 日期 + 提示 + 提醒时间入口 -->
+                <LinearLayout
+                    android:id="@+id/header_glass"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/glass_top_bg"
+                    android:elevation="2dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="16dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tv_greeting"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="早上好"
+                            android:textColor="@color/text"
+                            android:textSize="22sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tv_date"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:textColor="@color/muted_dark"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            android:id="@+id/tv_tip"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="@string/greeting_tip"
+                            android:textColor="@color/muted_dark"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+
+                    <Button
+                        android:id="@+id/btn_reminder_time"
+                        style="@style/ChipButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="今日提醒时间，点按打开提醒页"
+                        android:text="07:30" />
+                </LinearLayout>
+
+                <!-- 今日出门状态卡：玻璃卡 + 圆形进度环 -->
+                <LinearLayout
+                    android:id="@+id/progress_card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/glass_card_bg"
+                    android:elevation="4dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="20dp">
+
+                    <com.nih.outingreminder.RingProgressView
+                        android:id="@+id/ring_progress"
+                        android:layout_width="88dp"
+                        android:layout_height="88dp"
+                        android:contentDescription="今日出门准备进度" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tv_prep_label"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/today_prep"
+                            android:textColor="@color/primary"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tv_status"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="@string/empty_list"
+                            android:textColor="@color/text"
+                            android:textSize="20sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tv_progress"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="已带 0 / 共 0"
+                            android:textColor="@color/muted_dark"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- 场景模板 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/section_templates"
+                        android:textColor="@color/text"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="@string/section_templates_hint"
+                        android:textColor="@color/muted_dark"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:scrollbars="none">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <Button android:id="@+id/btn_tpl_work" style="@style/ChipButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="8dp" android:text="上班" />
+                        <Button android:id="@+id/btn_tpl_school" style="@style/ChipButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="8dp" android:text="上学" />
+                        <Button android:id="@+id/btn_tpl_trip" style="@style/ChipButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="8dp" android:text="出差" />
+                        <Button android:id="@+id/btn_tpl_travel" style="@style/ChipButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="8dp" android:text="旅行" />
+                        <Button android:id="@+id/btn_tpl_sport" style="@style/ChipButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginEnd="8dp" android:text="运动" />
+                        <Button android:id="@+id/btn_tpl_date" style="@style/ChipButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="约会" />
+                    </LinearLayout>
+                </HorizontalScrollView>
+
+                <!-- 常用物品 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/section_quick"
+                        android:textColor="@color/text"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="@string/section_quick_hint"
+                        android:textColor="@color/muted_dark"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <GridLayout
+                    android:id="@+id/quick_grid"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:columnCount="5"
+                    android:rowCount="2">
+
+                    <Button android:id="@+id/chip_phone" style="@style/QuickChipButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="3dp" android:text="手机" />
+                    <Button android:id="@+id/chip_keys" style="@style/QuickChipButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="3dp" android:text="钥匙" />
+                    <Button android:id="@+id/chip_wallet" style="@style/QuickChipButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="3dp" android:text="钱包" />
+                    <Button android:id="@+id/chip_idcard" style="@style/QuickChipButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="3dp" android:text="身份证" />
+                    <Button android:id="@+id/chip_umbrella" style="@style/QuickChipButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="3dp" android:text="雨伞" />
+                    <Button android:id="@+id/chip_powerbank" style="@style/QuickChipButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="3dp" android:text="充电宝" />
+                    <Button android:id="@+id/chip_earphone" style="@style/QuickChipButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="3dp" android:text="耳机" />
+                    <Button android:id="@+id/chip_cup" style="@style/QuickChipButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="3dp" android:text="水杯" />
+                    <Button android:id="@+id/chip_mask" style="@style/QuickChipButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="3dp" android:text="口罩" />
+                    <Button android:id="@+id/chip_tissue" style="@style/QuickChipButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_margin="3dp" android:text="纸巾" />
+                </GridLayout>
+
+                <!-- 清单标题 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/section_list"
+                        android:textColor="@color/text"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="@string/list_hint"
+                        android:textColor="@color/muted_dark"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <!-- 分类清单（代码按分类分组生成：分组标题 + 物品行） -->
+                <LinearLayout
+                    android:id="@+id/list_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="vertical" />
+
+                <!-- 空清单状态 -->
+                <LinearLayout
+                    android:id="@+id/empty_state"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/card_bg"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="24dp"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="清单是空的"
+                        android:textColor="@color/text"
+                        android:textSize="17sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:gravity="center"
+                        android:text="先加几样常带的东西吧，也可以直接加载一个场景模板"
+                        android:textColor="@color/muted_dark"
+                        android:textSize="14sp" />
+
+                    <Button
+                        android:id="@+id/btn_empty_load_work"
+                        style="@style/ActionButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:text="加载「上班」模板" />
+                </LinearLayout>
+
+                <!-- 批量操作 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btn_check_all"
+                        style="@style/TextButton"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/check_all" />
+
+                    <Button
+                        android:id="@+id/btn_uncheck_all"
+                        style="@style/TextButton"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/uncheck_all" />
+
+                    <Button
+                        android:id="@+id/btn_clear"
+                        style="@style/TextButton"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/clear_list"
+                        android:textColor="@color/danger" />
+                </LinearLayout>
+
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- ============ 提醒页 ============ -->
+        <ScrollView
+            android:id="@+id/page_reminder"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true"
+            android:scrollbars="none"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/reminder_title"
+                    android:textColor="@color/text"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="@string/reminder_page_subtitle"
+                    android:textColor="@color/muted_dark"
+                    android:textSize="13sp" />
+
+                <!-- 当前提醒时间（玻璃卡） -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/glass_card_bg"
+                    android:elevation="4dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="20dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tv_reminder_big_time"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="07:30"
+                            android:textColor="@color/primary"
+                            android:textSize="40sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tv_reminder_status"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="@string/reminder_off_hint"
+                            android:textColor="@color/muted_dark"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:id="@+id/tv_reminder_summary"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:textColor="@color/muted_dark"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+
+                    <Switch
+                        android:id="@+id/switch_reminder"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="每日出门提醒开关" />
+                </LinearLayout>
+
+                <!-- 时间选择 -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:text="提醒时间"
+                    android:textColor="@color/text"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/card_bg"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TimePicker
+                        android:id="@+id/time_picker_page"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:timePickerMode="spinner" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="@string/reminder_note"
+                    android:textColor="@color/muted_dark"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/exact_alarm_note"
+                    android:textColor="@color/muted_dark"
+                    android:textSize="13sp" />
+
+                <!-- v1.3 · 出门主动提醒（断开 WiFi）：开关 + 状态 + 权限说明 + 测试 + 电池优化 -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:text="出门主动提醒（断开 WiFi）"
+                    android:textColor="@color/text"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/glass_card_bg"
+                    android:elevation="4dp"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="连着家里 WiFi 时不打扰，WiFi 一断就震动 + 响铃 + 闪光 + 弹窗，提醒你检查忘带的东西"
+                            android:textColor="@color/text"
+                            android:textSize="14sp" />
+
+                        <Switch
+                            android:id="@+id/switch_wifi"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:contentDescription="断开 WiFi 主动提醒开关" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tv_wifi_status"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="已关闭：断开 WiFi 时不会提醒"
+                        android:textColor="@color/muted_dark"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/tv_wifi_current"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="当前 WiFi：—"
+                        android:textColor="@color/muted_dark"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/tv_wifi_home"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="家里 WiFi：—"
+                        android:textColor="@color/muted_dark"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/tv_wifi_last"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="最近一次触发：还没有触发过"
+                        android:textColor="@color/muted_dark"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/tv_wifi_mode"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="当前模式：—"
+                        android:textColor="@color/muted_dark"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="需要用到这些权限：通知（弹窗提醒）、相机（闪光用）、定位（仅用于识别家里 WiFi，可以不给；不给就对任意 WiFi 断开都提醒）。拒绝了也不会崩溃，只是对应那一项会跳过。"
+                        android:textColor="@color/muted_dark"
+                        android:textSize="13sp" />
+
+                    <Button
+                        android:id="@+id/btn_wifi_test"
+                        style="@style/ActionButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:text="测试一下强提醒" />
+
+                    <Button
+                        android:id="@+id/btn_wifi_battery"
+                        style="@style/TextButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="后台可靠提醒：去设置里允许后台运行" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="小提示：手机厂商的省电策略可能会在后台杀掉守护服务。如果某天断开 WiFi 没提醒，先看看这里是不是显示“守护运行中”，再去上面那个入口关掉电池优化。"
+                        android:textColor="@color/muted_dark"
+                        android:textSize="13sp" />
+                </LinearLayout>
+
+                <!-- v1.4 · 关于与更新：当前版本 + 检查更新（自动每天一次，手动随时可点） -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:text="@string/update_section_title"
+                    android:textColor="@color/text"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/card_bg"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <TextView
+                        android:id="@+id/tv_update_version"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="当前版本：1.4"
+                        android:textColor="@color/text"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/tv_update_status"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="更新源：GitHub AIGC66/outing-reminder，每天打开时自动检查一次，也可以手动点下面检查。"
+                        android:textColor="@color/muted_dark"
+                        android:textSize="13sp" />
+
+                    <Button
+                        android:id="@+id/btn_check_update"
+                        style="@style/ActionButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:text="@string/update_check" />
+                </LinearLayout>
+
+            </LinearLayout>
+        </ScrollView>
+    </FrameLayout>
+
+    <!-- 删除撤销条（Snackbar 替代实现，深底 5 秒可撤销），悬于底导航之上 -->
+    <LinearLayout
+        android:id="@+id/undo_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_marginLeft="16dp"
+        android:layout_marginRight="16dp"
+        android:layout_marginBottom="104dp"
+        android:background="@drawable/undo_bg"
+        android:elevation="6dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="16dp"
+        android:paddingRight="8dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tv_undo_text"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp" />
+
+        <Button
+            android:id="@+id/btn_undo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@android:color/transparent"
+            android:minHeight="48dp"
+            android:minWidth="48dp"
+            android:text="@string/undo"
+            android:textColor="#99F6E4"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- 悬浮式玻璃底导航：清单 / 提醒 -->
+    <LinearLayout
+        android:id="@+id/bottom_nav"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:layout_gravity="bottom"
+        android:layout_marginLeft="16dp"
+        android:layout_marginRight="16dp"
+        android:layout_marginBottom="16dp"
+        android:background="@drawable/glass_nav_bg"
+        android:elevation="8dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="8dp"
+        android:paddingRight="8dp">
+
+        <Button
+            android:id="@+id/btn_nav_list"
+            style="@style/NavButton"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:background="@drawable/nav_selected_bg"
+            android:contentDescription="清单页"
+            android:text="≡  清单"
+            android:textColor="@color/primary" />
+
+        <Button
+            android:id="@+id/btn_nav_reminder"
+            style="@style/NavButton"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:contentDescription="提醒页"
+            android:text="◷  提醒" />
+    </LinearLayout>
+
+    <!-- 玻璃 FAB：添加物品，56dp 圆形，悬于底导航之上 -->
+    <Button
+        android:id="@+id/btn_add_fab"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="96dp"
+        android:background="@drawable/fab_bg"
+        android:contentDescription="添加物品"
+        android:elevation="6dp"
+        android:text="+"
+        android:textColor="#FFFFFF"
+        android:textSize="28sp" />
+
+</FrameLayout>

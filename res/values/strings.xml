@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 出门提醒 v1.2 · 文案：简短、友好、不恐吓；提醒/权限说明写清后果与去处 -->
+<resources>
+    <string name="app_name">出门物品提醒</string>
+    <string name="app_subtitle">出门前 30 秒，确认一遍</string>
+    <string name="hint_add">输入物品名称，例如：充电线</string>
+    <string name="add">添加</string>
+    <string name="cancel">取消</string>
+    <string name="confirm">确认</string>
+    <string name="save">保存</string>
+    <string name="all_checked">✓ 可以出门了</string>
+    <string name="not_all">还差 %1$d 样没带</string>
+    <string name="empty_list">清单是空的，先加几样常带的东西吧</string>
+    <string name="section_templates">场景模板</string>
+    <string name="section_templates_hint">合并加载，不会清空已有物品</string>
+    <string name="section_quick">常用物品</string>
+    <string name="section_quick_hint">点一下即可添加</string>
+    <string name="section_list">我的清单</string>
+    <string name="list_hint">点整行或勾选框表示已带，长按可重命名</string>
+    <string name="check_all">全部勾选</string>
+    <string name="uncheck_all">全部取消</string>
+    <string name="clear_list">清空清单</string>
+    <string name="reminder_title">每日出门提醒</string>
+    <string name="reminder_settings">设置</string>
+    <string name="reminder_off_hint">提醒未开启</string>
+    <string name="add_item_title">添加物品</string>
+    <string name="add_to_quick">同时加入常用物品，下次一键添加</string>
+    <string name="template_title">加载「%1$s」模板？</string>
+    <string name="reminder_dialog_title">设置提醒时间</string>
+    <string name="reminder_note">到点会发一条通知，提醒你检查清单。Android 13 及以上需要允许通知权限：如果拒绝了提醒，将不会弹出，可以在系统设置里再打开。</string>
+    <string name="clear_title">清空清单？</string>
+    <string name="clear_message">将删除清单里的全部物品，这个操作不能和单条删除一样撤销。确定要清空吗？</string>
+    <string name="undo">撤销</string>
+    <!-- v1.2 新增 -->
+    <string name="nav_list">清单</string>
+    <string name="nav_reminder">提醒</string>
+    <string name="greeting_tip">出门前 30 秒，确认一遍</string>
+    <string name="today_prep">今日出门准备</string>
+    <string name="rename_title">重命名</string>
+    <string name="category_label">分类</string>
+    <string name="quick_in_dialog">常用物品，点一下填入</string>
+    <string name="err_empty_name">请先输入物品名称</string>
+    <string name="reminder_page_subtitle">每天按时提醒你检查清单</string>
+    <string name="reminder_switch">开启每日提醒</string>
+    <string name="reminder_today_none">今天的清单还是空的</string>
+    <string name="exact_alarm_note">如果系统没有给精确闹钟权限，提醒可能晚几分钟弹出，不影响使用；可以在系统设置里打开“闹钟和提醒”权限。</string>
+    <string name="notif_denied_note">你拒绝了通知权限，提醒将不会弹出。想收到提醒的话，去系统设置里打开本应用的通知权限即可。</string>
+    <string name="notif_ask_title">允许发送出门提醒吗？</string>
+    <string name="notif_ask_message">每天到设定时间，我们会发一条通知提醒你检查清单，不发其他消息。</string>
+    <string name="allow">允许</string>
+    <string name="not_now">暂不</string>
+    <!-- v1.4 · 远程更新 -->
+    <string name="update_section_title">关于与更新</string>
+    <string name="update_check">检查更新</string>
+    <string name="update_checking">正在检查更新…</string>
+    <string name="update_latest">已是最新版</string>
+    <string name="update_failed">检查失败，请检查网络后稍后再试</string>
+    <string name="update_available_title">发现新版本 %1$s</string>
+    <string name="update_available_msg">有新版可以更新，更新内容见下方。点“立即更新”会下载新版 APK，下载完打开系统安装器，由你自己点“安装”。</string>
+    <string name="update_now">立即更新</string>
+    <string name="update_later">稍后再说</string>
+    <string name="update_downloading">正在下载新版…</string>
+    <string name="update_download_done">下载完成，正在打开安装器…</string>
+    <string name="update_download_failed">下载失败：%1$s</string>
+</resources>

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 出门提醒 v1.2 · 统一设计资源：4dp/8dp 间距、圆角 12-24dp、触控区 ≥48dp
+     深色模式：本项目无完整深色主题，forceDarkAllowed=false 防止系统强制反色
+     导致白底白字；浅色下对比度已按 colors.xml 注释处理。 -->
+<resources>
+    <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">@color/primary</item>
+        <item name="android:colorPrimaryDark">@color/primary_dark</item>
+        <item name="android:colorAccent">@color/primary</item>
+        <item name="android:colorControlActivated">@color/primary</item>
+        <item name="android:colorControlHighlight">#1F287D5A</item>
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:forceDarkAllowed">false</item>
+    </style>
+
+    <!-- 玻璃 Bottom Sheet 弹窗主题：透明窗口底，内容自带圆角玻璃背景 -->
+    <style name="BottomSheetDialogTheme" parent="android:Theme.Material.Light.Dialog.NoActionBar">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowEnterAnimation">@android:anim/fade_in</item>
+        <item name="android:windowExitAnimation">@android:anim/fade_out</item>
+        <item name="android:windowIsFloating">true</item>
+    </style>
+
+    <!-- 场景模板 chip：浅薄荷绿底，圆角 20dp，48dp 触控高度 -->
+    <style name="ChipButton" parent="android:Widget.Material.Button">
+        <item name="android:background">@drawable/chip_bg</item>
+        <item name="android:textColor">@color/primary</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:paddingLeft">16dp</item>
+        <item name="android:paddingRight">16dp</item>
+        <item name="android:paddingTop">0dp</item>
+        <item name="android:paddingBottom">0dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:minWidth">48dp</item>
+    </style>
+
+    <!-- 常用物品快捷项：白底 + 细描边，圆角 16dp -->
+    <style name="QuickChipButton" parent="android:Widget.Material.Button">
+        <item name="android:background">@drawable/quick_chip_bg</item>
+        <item name="android:textColor">@color/text</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:paddingLeft">8dp</item>
+        <item name="android:paddingRight">8dp</item>
+        <item name="android:paddingTop">0dp</item>
+        <item name="android:paddingBottom">0dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:minWidth">48dp</item>
+    </style>
+
+    <!-- 主操作按钮：深绿底白字，圆角 16dp，48dp 高 -->
+    <style name="ActionButton" parent="android:Widget.Material.Button">
+        <item name="android:background">@drawable/button_primary_bg</item>
+        <item name="android:textColor">@color/on_primary</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:paddingLeft">20dp</item>
+        <item name="android:paddingRight">20dp</item>
+        <item name="android:paddingTop">0dp</item>
+        <item name="android:paddingBottom">0dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:minWidth">48dp</item>
+    </style>
+
+    <!-- 次要文字按钮：透明底深绿字，48dp 高 -->
+    <style name="TextButton" parent="android:Widget.Material.Button">
+        <item name="android:background">@android:color/transparent</item>
+        <item name="android:textColor">@color/primary</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:paddingLeft">12dp</item>
+        <item name="android:paddingRight">12dp</item>
+        <item name="android:paddingTop">0dp</item>
+        <item name="android:paddingBottom">0dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:minWidth">48dp</item>
+    </style>
+
+    <!-- 底部导航按钮：透明底，选中态由代码换 nav_selected_bg -->
+    <style name="NavButton" parent="android:Widget.Material.Button">
+        <item name="android:background">@android:color/transparent</item>
+        <item name="android:textColor">@color/muted_dark</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:paddingLeft">16dp</item>
+        <item name="android:paddingRight">16dp</item>
+        <item name="android:paddingTop">0dp</item>
+        <item name="android:paddingBottom">0dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:minWidth">48dp</item>
+    </style>
+</resources>

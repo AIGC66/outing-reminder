@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Liquid Glass 卡片：白色 75% + 白色 80% 高光描边，圆角 24dp；配合页面薄荷光晕透出层次 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <corners android:radius="24dp" />
+    <solid android:color="@color/glass" />
+    <stroke android:width="1dp" android:color="@color/glass_stroke" />
+</shape>

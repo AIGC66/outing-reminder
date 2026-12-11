@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 出门提醒 v1.2 · 薄荷绿 + Liquid Glass（Material 3 视觉语言，原生实现）
+     配色按用户 v1.2 提示词：
+     主背景 #F3F7F5 / 主强调 #78C9A5 / 深绿 #287D5A
+     玻璃背景白色 55%-75% / 玻璃描边白色 60%-80%
+     主文字 #24352D / 次级文字 #82928A
+     注意：#82928A 在白底上对比度约 2.9:1，只用于大字/装饰性标签；
+     12-14sp 的次要正文改用 muted_dark #5F7268（对比度约 4.6:1），保证可读。 -->
+<resources>
+    <!-- 主色：深绿（文字/强调）与薄荷绿（高光/进度） -->
+    <color name="primary">#287D5A</color>
+    <color name="primary_dark">#1E5C43</color>
+    <color name="primary_light">#78C9A5</color>
+    <color name="mint">#78C9A5</color>
+    <!-- 主色浅底：进度环底、chip 选中底、导航选中底 -->
+    <color name="primary_container">#DDF0E7</color>
+    <color name="chip_bg">#E4F2EB</color>
+    <color name="chip_stroke">#BFE3D2</color>
+    <!-- 背景与表面：柔和浅灰绿底 + 白卡 -->
+    <color name="bg">#F3F7F5</color>
+    <color name="card">#FFFFFF</color>
+    <color name="outline">#DCE8E1</color>
+    <!-- 玻璃：白色 75%（卡片）/ 65%（顶栏）/ 描边白色 80% -->
+    <color name="glass">#BFFFFFFF</color>
+    <color name="glass_light">#A6FFFFFF</color>
+    <color name="glass_stroke">#CCFFFFFF</color>
+    <!-- 文字：深绿灰（正文）/ 薄荷灰（装饰）/ 深灰绿（小字次要） -->
+    <color name="text">#24352D</color>
+    <color name="muted">#82928A</color>
+    <color name="muted_dark">#5F7268</color>
+    <color name="danger">#B3261E</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="snackbar_bg">#24352D</color>
+</resources>

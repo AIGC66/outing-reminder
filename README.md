@@ -1,68 +1,66 @@
-# 📱 出门提醒 v1.7 — 速览
+# 出门提醒 v2.0 — Jetpack Compose + Kyant Backdrop 原库重构
 
-**包名** `com.nih.outingreminder` | **targetSdk/compileSdk 34** | **minSdk 21** | **versionCode 8**
+**包名** `com.nih.outingreminder` | **versionCode 9 / versionName 2.0** | **targetSdk 34 / compileSdk 36 / minSdk 23**
 
----
+> v2.0 是彻底重构：旧原生 XML/Java 工程（`~/workspace/android-outing-reminder/`，v1.7）
+> 原样保留作对照与回滚备份；新工程用 Gradle + Kotlin + Jetpack Compose 重写，
+> 液态玻璃直接用 Kyant Backdrop 原库（不是自己重写 shader 冒充）。
 
-## ✨ v1.7 只改了一件事：酷安风格液态玻璃
+## 玻璃：Kyant Backdrop 1.0.6（原库）
 
-- 🌈 背景从单色薄荷光晕改成四团彩色光斑：右上薄荷绿、左上淡紫、左下天空蓝、右下柔和薄荷，主背景改成带蓝调的浅底 `#EFF5FB`
-- 🪟 玻璃更通透、更亮：玻璃卡白底约 55%（原来 75%），白色高光描边更亮，底层彩色光斑从玻璃里透出来；弹窗为可读性仍用约 85% 白
-- 🎨 强调色从单一薄荷绿扩展为薄荷绿 `#2ED3A3` → 天空蓝 `#38BDF8` 渐变：进度环、FAB、主按钮、分类 chip 选中态都用这组渐变
-- 🔵 圆角放大到 24-28dp，标题字重加粗一档；清单图标圆和常用 chip 按分类给淡彩底（薄荷 / 天蓝 / 淡紫 / 浅蓝 / 浅绿）
-- ⚠️ **v1.7 还没建 Release**（MCP 没有创建 Release/上传附件的工具），所以 App 内更新收不到 v1.7，**还得手动装一次**
-- 📄 `version.json` 已更新：versionCode 8 / versionName 1.7，apkUrl 指向 `releases/download/v1.7/outing-reminder-v1.7.apk`
+- 库：`io.github.kyant0:backdrop:1.0.6`（Kyant 官方的 androidx Compose 稳定版，Apache 2.0），
+  源码 https://github.com/Kyant0/AndroidLiquidGlass ，分支 kmp。
+  2.0.2 是更新的跨平台重写，本工程用 1.0.6：同一套 drawBackdrop/blur/lens/vibrancy
+  机制与 API，构建更稳定。
+- 用法照抄官方示例（`app/.../catalog/components/`）：
+  - 背景层挂 `Modifier.layerBackdrop(backdrop)`（`rememberLayerBackdrop()` 创建），
+    玻璃层用 `Modifier.drawBackdrop(backdrop, shape, effects, …)` 采样它。
+  - `LiquidButton`：`vibrancy() + blur(2dp) + lens(12dp, 24dp)`，Capsule 形。
+  - `LiquidBottomTabs`：`vibrancy() + blur(8dp) + lens(24dp, 24dp)`，Capsule 形；
+    选中 pill 用 `rememberCombinedBackdrop + lens(10dp, 14dp, chromaticAberration = true)
+    + Highlight.Default + Shadow + InnerShadow`。
+  - `LiquidToggle`：track 层 + knob 层，knob 用 combined backdrop + lens。
+  - 卡片/弹窗：`vibrancy() + blur(8dp) + lens(16dp, 32dp)`，`RoundedRectangle(28dp)`
+    （照抄 `ScrollContainerContent` 的卡片参数）。
+- 视觉延续 v1.7 酷安风格：四色光斑底（薄荷绿/淡紫/天空蓝/柔和薄荷，放在 Backdrop
+  内容层里让玻璃真正采样/折射）、薄荷绿 `#2ED3A3` → 天空蓝 `#38BDF8` 渐变、
+  28dp 大圆角、分类淡彩、深色文字 `#24352D`。
+- minSdk 是 23（Android 6.0）：Compose 1.10.3 的 foundation 要求至少 23，21 装不上。
+  targetSdk 仍为 34（Android 14）。
 
----
+## 功能（与 v1.7 一字不差）
 
-## ✨ v1.6 只改了一件事：FAB 挪到底导航正中间
+清单增删改查/勾选、SharedPreferences JSON 持久化（键与 JSON 结构与 v1.x 完全一致，
+覆盖安装后清单不丢）、场景模板（合并+确认+去重）、常用物品快捷添加、分类分组
+（未带在前）、重命名（长按/笔）、删除 5 秒撤销、进度环、每日提醒（默认 07:30，
+精确闹钟降级）、断开 WiFi 强提醒（10 分钟防抖、空清单/全齐不提醒、震动+响铃+
+闪光最长 30 秒、锁屏全屏弹窗可勾选、测试按钮、电池优化入口）、App 内远程更新
+（Releases 优先、version.json 兜底、下载带进度、调系统安装器）、底部导航只有
+清单/提醒两页、圆形加号嵌在 72dp 底导航正中间。
 
-- 🧭 底部导航改成 **72dp 高的 RelativeLayout**，左右各放一个按钮，中间留出 72dp 空位
-- ➕ 56dp 玻璃圆 FAB（白色 + 28sp）用 `layout_centerInParent` 夹在「清单 / 提醒」之间
-- 🎯 FAB elevation 10dp 高于导航 8dp，不会被导航盖住；两侧各留 8dp 间隙
-- 🧹 因为不再和撤销条同高，v1.5 的 `restoreFab()` 逻辑**已删**，删除时 FAB 保持可见，撤销功能不变
-- 🔁 切到提醒页仍隐藏 FAB；点 FAB 仍会弹性缩放 + 打开添加 Bottom Sheet
+## 构建
 
-## 🚀 Release 状态（实话）
+```bash
+export JAVA_HOME=/home/hatch/workspace/jdk17
+GRADLE_OPTS="-Djava.net.preferIPv4Stack=true" JAVA_OPTS="-Djava.net.preferIPv4Stack=true" \
+  ~/workspace/gradle-dist/gradle-8.7/bin/gradle :app:assembleRelease --offline --no-daemon \
+  -Dorg.gradle.jvmargs="-Xmx768m -XX:MaxMetaspaceSize=384m -Djava.net.preferIPv4Stack=true"
+```
 
-- ✅ v1.5 已发布（2026-12-11），远程更新链路已打通
-- ⚠️ **v1.6 还没建 Release**（MCP 没有创建 Release/上传附件的工具），所以 App 内更新收不到 v1.6，**还得手动装一次**
-- 📄 `version.json` 已更新：versionCode 7 / versionName 1.6，apkUrl 指向 `releases/download/v1.6/outing-reminder-v1.6.apk`
+- 工具链：Gradle 8.7 / AGP 8.6.1 / Kotlin 2.3.10 / androidx Compose 1.10.3，
+  JDK 17；Android SDK 在 `~/Android/Sdk`（local.properties，不进仓库）。
+  依赖用 curl 预先镜像到 `~/workspace/maven-local` 后离线构建（沙箱的 Gradle
+  自带下载器走不通出口代理，见 build*.log）。
+- 签名：用旧 keystore（`~/workspace/android-outing-reminder/build/release.keystore`，
+  同一签名，可覆盖安装 v1.7，数据保留）。签名配置见 `app/build.gradle.kts` 的
+  signingConfigs（release keystore 路径与密码与旧工程 build.sh 一致）。
+- 注意：本机沙箱会把 Java 的 IPv6 映射 loopback 路由到网关，导致 Gradle 守护进程
+  通信失败（`Could not receive a message from the daemon`）。工程已在
+  `gradle.properties`（`org.gradle.jvmargs` / `kotlin.daemon.jvm.options` /
+  `systemProp.java.net.preferIPv4Stack`）里强制 `-Djava.net.preferIPv4Stack=true`，
+  构建命令里也要带，不要删。
 
-## 📦 功能全景（未变）
+## 已知缺口
 
-| 模块 | 说明 |
-|---|---|
-| 📝 清单 | 添加/删除/勾选，SharedPreferences JSON 存储，向后兼容 `cat` 字段 |
-| 🧩 模板 | 上班/上学/出差/旅行/运动/约会，合并去重前先确认 |
-| ✅ 出门检查 | 进度环 + 已带 x/共 y，全勾显示「✓ 可以出门了」 |
-| ↩️ 撤销 | 单条删除后 5 秒内可撤销，恢复到原位置 |
-| ⏰ 每日提醒 | 默认 07:30，精确闹钟拿不到就降级 setRepeating |
-| 📶 WiFi 断开强提醒 | 震动 + 闹钟声 + 闪光 + 全屏弹窗，防误触 10 分钟一次 |
-| 🔄 远程更新 | 查 GitHub Releases → 降级 version.json，下载后调系统安装器 |
-
-## 🎨 UI 风格
-
-薄荷绿 `#78C9A5` + Liquid Glass，M3 视觉语言
-- API 31+ 真模糊（RenderEffect / `setBackgroundBlurRadius(20)`），API 30- 半透明降级
-- 玻璃只用在顶栏 / 进度卡 / 底导航 / FAB / 弹窗，清单主体保持高可读
-- ⚠️ 深色模式未完整适配，靠 `forceDarkAllowed=false` 兜底
-
-## 🛠️ 技术栈
-
-- 纯 `android.*` + `org.json`，**无 androidx / Compose / 三方库**
-- 单 Activity（Java）+ XML + 两个自定义 View（`RingProgressView`、`FrostedGlowView`）
-- 不用 Gradle，`bash build.sh`（javac + d8 + aapt2）手工打包 → `~/workspace/your_files/出门物品提醒.apk`
-
-## 📲 安装
-
-1. APK 传手机 → 允许未知来源 → 安装（同 keystore，可覆盖 v1.5）
-2. 提醒页开提醒 + 通知权限
-3. WiFi 强提醒：提醒页 → 出门主动提醒 → 开开关 → 先点【测试一下强提醒】试效果
-
-## ⚠️ 已知缺口
-
-- 🔧 v1.6 **未在真机实测**，界面/模糊/闹钟/WiFi 后台触发都需真机验证
-- 📵 Android 14 全屏通知是特殊权限，需系统设置里手动允许，否则可能只出普通通知
-- 🔋 各厂商省电策略仍可能杀后台服务，断开 WiFi 没提醒先看是否显示「守护运行中」
-- 🏷️ 仓库建仓曾被 GitHub 403 拒绝，需浏览器手动创建
+- 未在真机实测，只做了编译、签名和结构验证；折射在真机上的观感与滚动性能未经实测。
+- Release v2.0 需浏览器发布后，App 内更新才能收到 v2.0；v2.0 本身仍需手动装一次。

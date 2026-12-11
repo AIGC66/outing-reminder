@@ -1,14 +1,10 @@
 package com.nih.outingreminder
 
 import android.Manifest
-import android.content.ContentValues
-import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
-import android.os.Environment
-import android.provider.MediaStore
 import android.provider.Settings
 import android.widget.TimePicker
 import android.widget.Toast
@@ -100,62 +96,12 @@ class MainActivity : ComponentActivity() {
         wifiTick++
     }
 
-    /**
-     * 闪退日志：万一再闪退，把堆栈写进“下载”文件夹里的“出门提醒-闪退日志.txt”，
-     * 文件管理里能直接看到，发给我就能定位；同时也写一份到应用专属目录。
-     * 写完后照常走系统默认的闪退流程。
-     */
-    private fun installCrashHandler(ctx: Context) {
-        val prev = Thread.getDefaultUncaughtExceptionHandler()
-        Thread.setDefaultUncaughtExceptionHandler { t, e ->
-            try {
-                val trace = buildString {
-                    appendLine("出门物品提醒 闪退日志")
-                    appendLine("机型：${Build.MODEL} Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})")
-                    appendLine("版本：2.0.1 (10)")
-                    appendLine(
-                        "时间：" + java.text.SimpleDateFormat(
-                            "yyyy-MM-dd HH:mm:ss",
-                            java.util.Locale.CHINA
-                        ).format(java.util.Date())
-                    )
-                    appendLine()
-                    appendLine(e.stackTraceToString())
-                }
-                val name = "出门提醒-闪退日志.txt"
-                try {
-                    java.io.File(ctx.getExternalFilesDir(null), name).writeText(trace)
-                } catch (_: Exception) {
-                }
-                try {
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                        val values = ContentValues().apply {
-                            put(MediaStore.MediaColumns.DISPLAY_NAME, name)
-                            put(MediaStore.MediaColumns.MIME_TYPE, "text/plain")
-                            put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS)
-                        }
-                        val uri = ctx.contentResolver.insert(
-                            MediaStore.Downloads.EXTERNAL_CONTENT_URI,
-                            values
-                        )
-                        if (uri != null) {
-                            ctx.contentResolver.openOutputStream(uri)?.use {
-                                it.write(trace.toByteArray())
-                            }
-                        }
-                    }
-                } catch (_: Exception) {
-                }
-            } catch (_: Exception) {
-            }
-            prev?.uncaughtException(t, e)
-        }
-    }
-
     override fun onCreate(savedInstanceState: Bundle?) {
-        installCrashHandler(this)
+        StartupTrace.mark(this, "主界面 onCreate 开始")
         super.onCreate(savedInstanceState)
+        StartupTrace.mark(this, "super.onCreate 完成")
         val startPage = intent?.getIntExtra(Store.EXTRA_SHOW_PAGE, Store.PAGE_LIST) ?: Store.PAGE_LIST
+        StartupTrace.mark(this, "准备绘制界面 setContent")
         setContent { OutingReminderApp(startPage = startPage) }
     }
 
@@ -406,6 +352,9 @@ fun OutingReminderApp(startPage: Int) {
 
     // 每天打开自动检查一次
     LaunchedEffect(Unit) {
+        StartupTrace.mark(ctx, "首次组合完成（界面已算好，还没画出来）")
+        kotlinx.coroutines.delay(500)
+        StartupTrace.mark(ctx, "首帧渲染后 500ms 仍正常")
         updateVersionText = "当前版本：${UpdateChecker.currentVersionName(ctx)}（versionCode ${UpdateChecker.currentVersionCode(ctx)}）"
         val prefs = Store.prefs(ctx)
         val last = prefs.getLong(Store.KEY_UPDATE_LAST_CHECK, 0)
@@ -440,7 +389,7 @@ fun OutingReminderApp(startPage: Int) {
 
     Box(Modifier.fillMaxSize()) {
         // ---- Backdrop 内容层：光斑 + 滚动内容（玻璃采样的就是这一层）----
-        Box(Modifier.layerBackdrop(backdrop).fillMaxSize()) {
+        Box(Modifier.fillMaxSize()) {  // v2.0.3 诊断：Kyant 全剥离，不再采样背景层
             GlowBackground()
             if (page == Store.PAGE_LIST) {
                 ListPage(

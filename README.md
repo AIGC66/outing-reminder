@@ -1,8 +1,8 @@
 # 出门提醒 v2.0 — Jetpack Compose + Kyant Backdrop 原库重构
 
-**包名** `com.nih.outingreminder` | **versionCode 10 / versionName 2.0.1** | **targetSdk 34 / compileSdk 36 / minSdk 23**
+**包名** `com.nih.outingreminder` | **versionCode 12 / versionName 2.0.3** | **targetSdk 34 / compileSdk 36 / minSdk 23**
 
-> v2.0.1 修小米 11 等 2K 高分屏一打开就闪退：玻璃模糊半径钳到 25px；新增闪退日志（写进下载文件夹）。
+> v2.0.3 诊断版：彻底剥离 Kyant 玻璃（只留半透明卡片），定位小米 11 首帧闪退。启动记录证明死在 setContent 首帧，库源码证实 drawBackdrop 默认还挂 Highlight 的 AGSL 着色器，关 lens 也没用。
 
 > v2.0 是彻底重构：旧原生 XML/Java 工程（`~/workspace/android-outing-reminder/`，v1.7）
 > 原样保留作对照与回滚备份；新工程用 Gradle + Kotlin + Jetpack Compose 重写，

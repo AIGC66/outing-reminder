@@ -23,6 +23,7 @@
     <uses-feature android:name="android.hardware.wifi" android:required="false" />
 
     <application
+        android:name=".OutingApp"
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:label="出门物品提醒"

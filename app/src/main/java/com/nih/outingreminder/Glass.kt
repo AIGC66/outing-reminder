@@ -4,6 +4,8 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
@@ -91,6 +93,23 @@ private fun BackdropEffectScope.safeBlur(radiusDp: Float) {
     blur(minOf(radiusDp.dp.toPx(), 25f))
 }
 
+/**
+ * v2.0.2 诊断开关：2.0.1 在小米 11 上仍闪退且连闪退日志都没有。
+ * Java 异常处理器抓不到原生崩溃，所以没日志；最大嫌疑就是 lens() 的 AGSL
+ * 折射着色器在该机型 GPU 驱动里原生崩溃。先关掉全部 lens，只留 vibrancy +
+ * blur + 高光/阴影，看能不能打开；能打开就证明是 lens 的问题。
+ * 改回 true 即可恢复完整折射效果。
+ */
+private const val LENS_ENABLED = false
+
+private fun BackdropEffectScope.safeLens(
+    refractionHeightPx: Float,
+    refractionAmountPx: Float,
+    chromaticAberration: Boolean = false
+) {
+    if (LENS_ENABLED) lens(refractionHeightPx, refractionAmountPx, chromaticAberration)
+}
+
 /** 通用玻璃卡：RoundedRectangle(28dp)，vibrancy + blur(8dp) + lens(16dp, 32dp)。 */
 @Composable
 fun LiquidGlassCard(
@@ -100,18 +119,13 @@ fun LiquidGlassCard(
     surfaceColor: Color = AppColors.GlassCard,
     content: @Composable BoxScope.() -> Unit
 ) {
+    // v2.0.3 诊断：Kyant 全剥离——不用 drawBackdrop（它默认还挂 Highlight
+    // Default 的 AGSL 着色器，2.0.2 关 lens 也没用，首帧照样崩）。先画纯半透明卡。
     Box(
         modifier
-            .drawBackdrop(
-                backdrop = backdrop,
-                shape = { RoundedRectangle(cornerRadius) },
-                effects = {
-                    vibrancy()
-                    safeBlur(8f)
-                    lens(16f.dp.toPx(), 32f.dp.toPx())
-                },
-                onDrawSurface = { drawRect(surfaceColor) }
-            ),
+            .clip(RoundedCornerShape(cornerRadius))
+            .background(surfaceColor)
+            .border(1.dp, Color.White.copy(alpha = 0.35f), RoundedCornerShape(cornerRadius)),
         content = content
     )
 }
@@ -132,20 +146,8 @@ fun LiquidFab(
     Box(
         modifier
             .size(56.dp)
-            .drawBackdrop(
-                backdrop = backdrop,
-                shape = { Capsule() },
-                effects = {
-                    vibrancy()
-                    safeBlur(2f)
-                    lens(12f.dp.toPx(), 24f.dp.toPx())
-                },
-                onDrawSurface = {
-                    drawRect(tint, blendMode = androidx.compose.ui.graphics.BlendMode.Hue)
-                    drawRect(tint.copy(alpha = 0.55f))
-                }
-            )
             .clip(CircleShape)
+            .background(Brush.linearGradient(listOf(AppColors.Mint, AppColors.Sky)))
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
@@ -169,16 +171,9 @@ fun LiquidNavBar(
     Box(
         modifier
             .height(72.dp)
-            .drawBackdrop(
-                backdrop = backdrop,
-                shape = { Capsule() },
-                effects = {
-                    vibrancy()
-                    safeBlur(8f)
-                    lens(24f.dp.toPx(), 24f.dp.toPx())
-                },
-                onDrawSurface = { drawRect(Color(0xFFFAFAFA).copy(alpha = 0.4f)) }
-            ),
+            .clip(RoundedCornerShape(36.dp))
+            .background(Color(0xFFFAFAFA).copy(alpha = 0.55f))
+            .border(1.dp, Color.White.copy(alpha = 0.35f), RoundedCornerShape(36.dp)),
         content = content
     )
 }
@@ -195,29 +190,17 @@ fun LiquidSelectedPill(
     modifier: Modifier = Modifier,
     content: @Composable BoxScope.() -> Unit
 ) {
+    // v2.0.3 诊断：从未被调用，顺手也改成纯色 pill，保证代码里不再有任何 drawBackdrop 调用。
     Box(
         modifier
-            .drawBackdrop(
-                backdrop = rememberCombinedBackdrop(backdrop, tabsBackdrop),
-                shape = { Capsule() },
-                effects = {
-                    vibrancy()
-                    safeBlur(8f)
-                    lens(10f.dp.toPx(), 14f.dp.toPx(), chromaticAberration = true)
-                },
-                highlight = { Highlight.Default },
-                shadow = { Shadow(alpha = 1f) },
-                innerShadow = { InnerShadow.Default },
-                onDrawSurface = {
-                    drawRect(
-                        Brush.linearGradient(
-                            listOf(
-                                AppColors.Mint.copy(alpha = 0.55f),
-                                AppColors.Sky.copy(alpha = 0.55f)
-                            )
-                        )
+            .clip(Capsule())
+            .background(
+                Brush.linearGradient(
+                    listOf(
+                        AppColors.Mint.copy(alpha = 0.55f),
+                        AppColors.Sky.copy(alpha = 0.55f)
                     )
-                }
+                )
             ),
         contentAlignment = Alignment.Center,
         content = content
@@ -242,7 +225,6 @@ fun LiquidToggle(
         animationSpec = tween(250),
         label = "toggle"
     )
-    val trackBackdrop = rememberLayerBackdrop()
     val trackColor = Color(0xFF787878).copy(alpha = 0.2f)
     val accent = Brush.linearGradient(listOf(AppColors.Mint, AppColors.Sky))
     Box(
@@ -258,7 +240,6 @@ fun LiquidToggle(
     ) {
         Box(
             Modifier
-                .layerBackdrop(trackBackdrop)
                 .clip(Capsule())
                 .drawBehind {
                     drawRect(lerp(trackColor, Color(0xFF34C759), fraction))
@@ -276,17 +257,8 @@ fun LiquidToggle(
                 .graphicsLayer {
                     translationX = (2f + 32f * fraction).dp.toPx()
                 }
-                .drawBackdrop(
-                    backdrop = rememberCombinedBackdrop(backdrop, trackBackdrop),
-                    shape = { Capsule() },
-                    effects = {
-                        vibrancy()
-                        safeBlur(2f)
-                        lens(10f.dp.toPx(), 14f.dp.toPx(), chromaticAberration = true)
-                    },
-                    highlight = { Highlight.Default },
-                    onDrawSurface = { drawRect(Color.White.copy(alpha = 0.85f)) }
-                )
+                .clip(CircleShape)
+                .background(Color.White.copy(alpha = 0.95f))
                 .size(28.dp, 28.dp)
         )
     }

@@ -1,1 +1,1 @@
-{"apkUrl":"https://github.com/AIGC66/outing-reminder/releases/download/v2.0.1/outing-reminder-v2.0.1.apk","changelog":"修小米 11 等 2K 高分屏一打开就闪退：模糊半径钳到 25px；新增闪退日志（写进下载文件夹）","versionCode":10,"versionName":"2.0.1"}
+{"apkUrl": "https://github.com/AIGC66/outing-reminder/releases/download/v2.0.3/outing-reminder-v2.0.3.apk", "changelog": "诊断版：彻底剥离 Kyant 玻璃（只留半透明卡片），定位小米 11 首帧闪退", "versionCode": 12, "versionName": "2.0.3"}

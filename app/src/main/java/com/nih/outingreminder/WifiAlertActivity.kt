@@ -106,7 +106,7 @@ private fun WifiAlertScreen() {
 
     val backdrop = rememberLayerBackdrop()
     Box(Modifier.fillMaxSize()) {
-        Box(Modifier.layerBackdrop(backdrop).fillMaxSize()) {
+        Box(Modifier.fillMaxSize()) {  // v2.0.3 诊断：Kyant 全剥离
             GlowBackground()
         }
         Column(

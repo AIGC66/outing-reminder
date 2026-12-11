@@ -16,8 +16,8 @@ android {
         // 21 装不上。targetSdk 仍为 34（Android 14）
         minSdk = 23
         targetSdk = 34
-        versionCode = 10
-        versionName = "2.0.1"
+        versionCode = 12
+        versionName = "2.0.3"
     }
 
     signingConfigs {

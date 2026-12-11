@@ -25,7 +25,7 @@
         android:layout_marginTop="12dp"
         android:text="@string/add_item_title"
         android:textColor="@color/text"
-        android:textSize="18sp"
+        android:textSize="20sp"
         android:textStyle="bold" />
 
     <EditText

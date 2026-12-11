@@ -12,13 +12,12 @@ import android.util.AttributeSet;
 import android.view.View;
 
 /**
- * 薄荷光晕背景层（Liquid Glass 的“透出层”）。
+ * v1.7 · 酷安风格彩色光斑背景层（Liquid Glass 的“透出层”）。
  *
- * API 31+：用 RenderEffect.createBlurEffect 对薄荷绿光晕做真实模糊，
- * 再画出来——玻璃卡片盖在它上面时，能透出柔和的、被磨砂过的薄荷光影，
- * 这就是液态玻璃的层次来源。
- * API 30 及以下：没有 RenderEffect，画低透明度纯色光晕降级，
- * 玻璃效果改由半透明底 + 白色高光描边模拟，不崩、不卡。
+ * 不再是单色薄荷光晕：右上薄荷绿、左上淡紫、左下天空蓝、右下柔和薄荷，
+ * 四团低透明度光斑，边缘柔和，随页面滚动仍在底层，玻璃卡片盖在上面时
+ * 透出“彩色玻璃后背光”的感觉。API 31+ 用 RenderEffect 真实模糊；
+ * API 30 及以下画低透明度纯色光晕降级，不崩、不卡。
  *
  * 注意：RenderEffect 只用来模糊这一层自身的光晕色块（静态内容，画一次即可），
  * 不对含文字的玻璃卡片本身做 setRenderEffect——那会把文字也模糊掉。
@@ -28,6 +27,8 @@ public class FrostedGlowView extends View {
 
     private final Paint paintBig = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint paintSmall = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint paintSky = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint paintViolet = new Paint(Paint.ANTI_ALIAS_FLAG);
 
     public FrostedGlowView(Context context) {
         super(context);
@@ -40,8 +41,10 @@ public class FrostedGlowView extends View {
     }
 
     private void init() {
-        paintBig.setColor(Color.parseColor("#2678C9A5"));   // 薄荷绿 15%
-        paintSmall.setColor(Color.parseColor("#1478C9A5")); // 薄荷绿 8%
+        paintBig.setColor(Color.parseColor("#2B2ED3A3"));   // 薄荷绿约 17%
+        paintSmall.setColor(Color.parseColor("#142ED3A3")); // 薄荷绿约 8%
+        paintSky.setColor(Color.parseColor("#2438BDF8"));   // 天空蓝约 14%
+        paintViolet.setColor(Color.parseColor("#1F9A8CFF")); // 淡紫约 12%
     }
 
     @Override
@@ -67,9 +70,13 @@ public class FrostedGlowView extends View {
     }
 
     private void drawGlows(Canvas c, int w, int h) {
-        // 右上大光晕
+        // 右上大光晕：薄荷绿
         c.drawOval(w * 0.55f, -h * 0.12f, w * 1.15f, h * 0.22f, paintBig);
-        // 左中小的光晕
-        c.drawOval(-w * 0.25f, h * 0.38f, w * 0.25f, h * 0.62f, paintSmall);
+        // 左上：淡紫
+        c.drawOval(-w * 0.28f, -h * 0.06f, w * 0.28f, h * 0.16f, paintViolet);
+        // 左下：天空蓝
+        c.drawOval(-w * 0.25f, h * 0.62f, w * 0.30f, h * 0.95f, paintSky);
+        // 右下：柔和薄荷
+        c.drawOval(w * 0.68f, h * 0.78f, w * 1.12f, h * 1.02f, paintSmall);
     }
 }

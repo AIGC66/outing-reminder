@@ -1,14 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 出门提醒 v1.2 · 统一设计资源：4dp/8dp 间距、圆角 12-24dp、触控区 ≥48dp
-     深色模式：本项目无完整深色主题，forceDarkAllowed=false 防止系统强制反色
-     导致白底白字；浅色下对比度已按 colors.xml 注释处理。 -->
+<!-- 出门提醒 v1.7 · 酷安风格：4dp/8dp 间距、圆角 16-28dp、触控区不小于 48dp，标题字重加粗一档。
+     深色模式：无完整深色主题，forceDarkAllowed=false 防止系统强制反色导致白底白字。 -->
 <resources>
     <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:colorPrimary">@color/primary</item>
         <item name="android:colorPrimaryDark">@color/primary_dark</item>
         <item name="android:colorAccent">@color/primary</item>
         <item name="android:colorControlActivated">@color/primary</item>
-        <item name="android:colorControlHighlight">#1F287D5A</item>
+        <item name="android:colorControlHighlight">#1F38BDF8</item>
         <item name="android:windowBackground">@color/bg</item>
         <item name="android:forceDarkAllowed">false</item>
     </style>

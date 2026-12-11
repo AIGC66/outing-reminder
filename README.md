@@ -1,6 +1,17 @@
-# 📱 出门物品提醒 v1.6 — 速览
+# 📱 出门提醒 v1.7 — 速览
 
-**包名** `com.nih.outingreminder` | **targetSdk/compileSdk 34** | **minSdk 21** | **versionCode 7**
+**包名** `com.nih.outingreminder` | **targetSdk/compileSdk 34** | **minSdk 21** | **versionCode 8**
+
+---
+
+## ✨ v1.7 只改了一件事：酷安风格液态玻璃
+
+- 🌈 背景从单色薄荷光晕改成四团彩色光斑：右上薄荷绿、左上淡紫、左下天空蓝、右下柔和薄荷，主背景改成带蓝调的浅底 `#EFF5FB`
+- 🪟 玻璃更通透、更亮：玻璃卡白底约 55%（原来 75%），白色高光描边更亮，底层彩色光斑从玻璃里透出来；弹窗为可读性仍用约 85% 白
+- 🎨 强调色从单一薄荷绿扩展为薄荷绿 `#2ED3A3` → 天空蓝 `#38BDF8` 渐变：进度环、FAB、主按钮、分类 chip 选中态都用这组渐变
+- 🔵 圆角放大到 24-28dp，标题字重加粗一档；清单图标圆和常用 chip 按分类给淡彩底（薄荷 / 天蓝 / 淡紫 / 浅蓝 / 浅绿）
+- ⚠️ **v1.7 还没建 Release**（MCP 没有创建 Release/上传附件的工具），所以 App 内更新收不到 v1.7，**还得手动装一次**
+- 📄 `version.json` 已更新：versionCode 8 / versionName 1.7，apkUrl 指向 `releases/download/v1.7/outing-reminder-v1.7.apk`
 
 ---
 

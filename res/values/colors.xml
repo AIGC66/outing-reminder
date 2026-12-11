@@ -1,30 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 出门提醒 v1.2 · 薄荷绿 + Liquid Glass（Material 3 视觉语言，原生实现）
-     配色按用户 v1.2 提示词：
-     主背景 #F3F7F5 / 主强调 #78C9A5 / 深绿 #287D5A
-     玻璃背景白色 55%-75% / 玻璃描边白色 60%-80%
-     主文字 #24352D / 次级文字 #82928A
-     注意：#82928A 在白底上对比度约 2.9:1，只用于大字/装饰性标签；
-     12-14sp 的次要正文改用 muted_dark #5F7268（对比度约 4.6:1），保证可读。 -->
+<!-- 出门提醒 v1.7 · 酷安风格 Liquid Glass
+     v1.2 是偏素的薄荷极简；v1.7 改成酷安味：彩色光斑底 + 更通透的亮玻璃 +
+     薄荷绿→天空蓝渐变强调色。主背景改成带蓝调的浅底 #EFF5FB，不再是单调浅灰绿。
+     玻璃白底降到约 45%-60%（能透出底层彩色光斑），白色高光描边更亮。
+     文字主色 #24352D / 次级 #5F7268 不变，对比度达标；#82928A 只用于装饰性大字。
+     分类淡彩只用薄荷/天蓝/淡紫/蓝绿系，不用彩虹色乱铺。 -->
 <resources>
-    <!-- 主色：深绿（文字/强调）与薄荷绿（高光/进度） -->
+    <!-- 渐变强调：薄荷绿 #2ED3A3 → 天空蓝 #38BDF8（进度环、FAB、主按钮、选中态） -->
     <color name="primary">#287D5A</color>
     <color name="primary_dark">#1E5C43</color>
     <color name="primary_light">#78C9A5</color>
-    <color name="mint">#78C9A5</color>
+    <color name="mint">#2ED3A3</color>
+    <color name="sky">#38BDF8</color>
+    <color name="sky_dark">#1D9BF0</color>
+    <color name="violet">#9A8CFF</color>
+    <color name="violet_dark">#6A5AE0</color>
     <!-- 主色浅底：进度环底、chip 选中底、导航选中底 -->
-    <color name="primary_container">#DDF0E7</color>
-    <color name="chip_bg">#E4F2EB</color>
-    <color name="chip_stroke">#BFE3D2</color>
-    <!-- 背景与表面：柔和浅灰绿底 + 白卡 -->
-    <color name="bg">#F3F7F5</color>
+    <color name="primary_container">#D8EFFF</color>
+    <color name="chip_bg">#E2F4F3</color>
+    <color name="chip_stroke">#B5E0D6</color>
+    <!-- 背景与表面：带蓝调的浅底 + 高透白卡 -->
+    <color name="bg">#EFF5FB</color>
     <color name="card">#FFFFFF</color>
-    <color name="outline">#DCE8E1</color>
-    <!-- 玻璃：白色 75%（卡片）/ 65%（顶栏）/ 描边白色 80% -->
-    <color name="glass">#BFFFFFFF</color>
-    <color name="glass_light">#A6FFFFFF</color>
-    <color name="glass_stroke">#CCFFFFFF</color>
-    <!-- 文字：深绿灰（正文）/ 薄荷灰（装饰）/ 深灰绿（小字次要） -->
+    <color name="outline">#D9E6F2</color>
+    <!-- 玻璃：白色约 55%（卡片）/ 50%（顶栏）/ 60%（导航），描边白色约 90% 更亮 -->
+    <color name="glass">#8CFFFFFF</color>
+    <color name="glass_light">#80FFFFFF</color>
+    <color name="glass_stroke">#E6FFFFFF</color>
+    <!-- 分类淡彩底 / 字色：薄荷 / 天蓝 / 淡紫 / 浅蓝 / 浅绿 -->
+    <color name="cat_bg_0">#D9F5E8</color>
+    <color name="cat_fg_0">#1F7A5C</color>
+    <color name="cat_bg_1">#DCEFFF</color>
+    <color name="cat_fg_1">#1D6FD1</color>
+    <color name="cat_bg_2">#E9E4FF</color>
+    <color name="cat_fg_2">#6A5AE0</color>
+    <color name="cat_bg_3">#D3EBFF</color>
+    <color name="cat_fg_3">#1668B5</color>
+    <color name="cat_bg_4">#DEF5E3</color>
+    <color name="cat_fg_4">#2E7D4F</color>
+    <!-- 文字 -->
     <color name="text">#24352D</color>
     <color name="muted">#82928A</color>
     <color name="muted_dark">#5F7268</color>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 清单行背景：白卡 + 点击涟漪（API 21+），圆角 20dp -->
-<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="#1F287D5A">
+<!-- 清单行背景：白卡 + 点击涟漪（API 21+），圆角 24dp -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="#1F38BDF8">
     <item android:drawable="@drawable/card_bg" />
 </ripple>

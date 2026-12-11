@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 薄荷绿光晕（装饰层，低透明度，玻璃从其上透出层次） -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
-    <solid android:color="#2678C9A5" />
+    <solid android:color="#2B2ED3A3" />
 </shape>

@@ -43,7 +43,9 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * 出门提醒 v1.2 · 薄荷绿 + Liquid Glass（Material 3 视觉语言，原生 android.* 实现）
+ * 出门提醒 v1.7 · 酷安风格 Liquid Glass（Material 3 视觉语言，原生 android.* 实现）
+ * v1.7 只改视觉：彩色光斑底 + 更通透的亮玻璃 + 薄荷绿→天空蓝渐变强调色，
+ * 分类淡彩点缀、圆角放大、标题字重加粗；功能与 v1.6 完全一致。
  * 目标平台 Android 14（API 34）：targetSdk 34 / compileSdk 34 / minSdk 21。
  *
  * 首页：玻璃顶栏（问候 + 日期 + 提示 + 提醒时间入口）→ 玻璃进度卡（圆形进度环）
@@ -96,6 +98,22 @@ public class MainActivity extends Activity {
 
     // 分类（固定顺序）与名称映射；自定义物品默认“随身必备”
     static final String[] CATEGORIES = {"随身必备", "数码", "学习", "出行", "生活"};
+    // v1.7 · 分类淡彩（只用薄荷/天蓝/淡紫/蓝绿系）：图标圆底 + 字色按分类走
+    static final int[] CAT_BG = {0xFFD9F5E8, 0xFFDCEFFF, 0xFFE9E4FF, 0xFFD3EBFF, 0xFFDEF5E3};
+    static final int[] CAT_FG = {0xFF1F7A5C, 0xFF1D6FD1, 0xFF6A5AE0, 0xFF1668B5, 0xFF2E7D4F};
+    static int catIndex(String cat) {
+        for (int i = 0; i < CATEGORIES.length; i++) if (CATEGORIES[i].equals(cat)) return i;
+        return 0;
+    }
+    /** 分类淡彩圆（图标圆用） */
+    static android.graphics.drawable.GradientDrawable catTint(String cat) {
+        int i = catIndex(cat);
+        android.graphics.drawable.GradientDrawable d = new android.graphics.drawable.GradientDrawable();
+        d.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+        d.setColor(CAT_BG[i]);
+        d.setStroke(2, (CAT_FG[i] & 0x00FFFFFF) | 0x66000000);
+        return d;
+    }
 
     static String categoryFor(String name, String stored) {
         if (stored != null && !stored.isEmpty()) return stored;
@@ -917,9 +935,16 @@ public class MainActivity extends Activity {
 
     private void addQuickChip(final String name) {
         Button chip = new Button(this);
-        chip.setBackgroundResource(R.drawable.quick_chip_bg);
+        // v1.7 · 常用 chip 按分类淡彩：圆角 16dp 的淡彩底 + 分类深色字
+        android.graphics.drawable.GradientDrawable bg = new android.graphics.drawable.GradientDrawable();
+        bg.setShape(android.graphics.drawable.GradientDrawable.RECTANGLE);
+        bg.setCornerRadius(dp(16));
+        int ci = catIndex(categoryFor(name, ""));
+        bg.setColor(CAT_BG[ci]);
+        bg.setStroke(2, (CAT_FG[ci] & 0x00FFFFFF) | 0x66000000);
+        chip.setBackground(bg);
         chip.setText(name);
-        chip.setTextColor(getResources().getColor(R.color.text));
+        chip.setTextColor(CAT_FG[ci]);
         chip.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
         int pad = dp(8);
         chip.setPadding(pad, 0, pad, 0);
@@ -996,7 +1021,7 @@ public class MainActivity extends Activity {
                 : getResources().getColor(R.color.primary));
         tvProgress.setTextColor(allDone ? Color.parseColor("#CCFBF1")
                 : getResources().getColor(R.color.muted_dark));
-        ringProgress.setColors(allDone ? Color.parseColor("#1E7A70") : Color.parseColor("#DCE8E1"),
+        ringProgress.setColors(allDone ? Color.parseColor("#1E7A70") : Color.parseColor("#DCE9F5"),
                 allDone ? Color.WHITE : getResources().getColor(R.color.primary));
     }
 
@@ -1046,6 +1071,11 @@ public class MainActivity extends Activity {
         tvIcon.setText(item.name.isEmpty() ? "·" : item.name.substring(0, 1));
         tvName.setText(item.name);
         tvCat.setText(categoryFor(item.name, item.cat));
+        // v1.7 · 图标圆 + 分类字按分类淡彩
+        int ci = catIndex(categoryFor(item.name, item.cat));
+        tvIcon.setBackground(catTint(categoryFor(item.name, item.cat)));
+        tvIcon.setTextColor(CAT_FG[ci]);
+        tvCat.setTextColor(CAT_FG[ci]);
         cb.setOnCheckedChangeListener(null);
         cb.setChecked(item.checked);
         cb.setContentDescription(item.checked

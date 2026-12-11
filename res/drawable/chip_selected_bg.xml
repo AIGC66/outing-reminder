@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 分类 chip 选中：深绿底，圆角 20dp -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
     <corners android:radius="20dp" />
-    <solid android:color="@color/primary" />
+    <gradient android:angle="45" android:startColor="#2ED3A3" android:endColor="#38BDF8" android:type="linear" />
+    
 </shape>

@@ -5,21 +5,24 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
+import android.graphics.LinearGradient;
 import android.graphics.RectF;
+import android.graphics.Shader;
 import android.util.AttributeSet;
 import android.util.TypedValue;
 import android.view.View;
 
 /**
- * 今日出门准备 · 圆形进度环。
- * 底环 + 薄荷绿/深绿进度弧（圆角端点），进度变化时 ValueAnimator 平滑过渡约 450ms。
+ * 今日出门准备 · 圆形进度环（v1.7 酷安风格）。
+ * 底环 + 薄荷绿→天空蓝渐变进度弧（圆角端点），进度变化时 ValueAnimator 平滑过渡约 450ms。
  * 全部带齐时由调用方换成白色弧 + 深绿底环（setColors）。
  */
 public class RingProgressView extends View {
 
     private float progress = 0f; // 0-100，当前动画值
-    private int trackColor = Color.parseColor("#DCE8E1");
+    private int trackColor = Color.parseColor("#DCE9F5");
     private int arcColor = Color.parseColor("#287D5A");
+    private boolean useGradient = true; // 非白色弧用薄荷绿→天空蓝渐变
     private final Paint trackPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint arcPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF oval = new RectF();
@@ -55,6 +58,7 @@ public class RingProgressView extends View {
     public void setColors(int track, int arc) {
         trackColor = track;
         arcColor = arc;
+        useGradient = arc != Color.WHITE;
         applyColors();
         invalidate();
     }
@@ -86,6 +90,12 @@ public class RingProgressView extends View {
         float pad = stroke / 2f + 2f;
         oval.set(pad, pad, getWidth() - pad, getHeight() - pad);
         canvas.drawArc(oval, -90, 360, false, trackPaint);
+        if (useGradient) {
+            arcPaint.setShader(new LinearGradient(oval.left, oval.top, oval.right, oval.bottom,
+                    Color.parseColor("#2ED3A3"), Color.parseColor("#38BDF8"), Shader.TileMode.CLAMP));
+        } else {
+            arcPaint.setShader(null);
+        }
         if (progress > 0.5f) {
             canvas.drawArc(oval, -90, progress * 3.6f, false, arcPaint);
         }

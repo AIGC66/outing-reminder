@@ -1,13 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 出门提醒 v1.6 · 薄荷绿 + Liquid Glass
-     v1.6：FAB 从“导航上方底部中间”改到“嵌在导航正中间”，夹在清单 / 提醒之间
-     （RelativeLayout 底导航 72dp，左右按钮各占一侧、中间留 72dp 空位，56dp 的
-     玻璃 FAB layout_centerInParent；撤销条在导航上方 104dp，与 FAB 不再同高，
-     删除时不再收起 FAB）。
-     结构：薄荷光晕装饰层 → 清单页 / 提醒页（双页）→ 删除撤销条 → 悬浮玻璃底导航
-     （清单 / + / 提醒）
-     底部导航只设两个真实入口（清单 / 提醒），不为视觉加无意义页面。
-     玻璃只用于顶栏、进度卡、底导航、FAB、弹窗；清单主体保持白卡高可读。 -->
+<!-- 出门提醒 v1.7 · 酷安风格 Liquid Glass：彩色光斑底 + 更通透的亮玻璃 + 薄荷绿到天空蓝渐变。
+     v1.6 布局保留：FAB 嵌在 72dp 底导航正中间，夹在清单 / 提醒之间；清单按分类分组；提醒独立第二页。 -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -64,7 +57,7 @@
                             android:layout_height="wrap_content"
                             android:text="早上好"
                             android:textColor="@color/text"
-                            android:textSize="22sp"
+                            android:textSize="24sp"
                             android:textStyle="bold" />
 
                         <TextView
@@ -135,7 +128,7 @@
                             android:layout_marginTop="4dp"
                             android:text="@string/empty_list"
                             android:textColor="@color/text"
-                            android:textSize="20sp"
+                            android:textSize="22sp"
                             android:textStyle="bold" />
 
                         <TextView
@@ -162,7 +155,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/section_templates"
                         android:textColor="@color/text"
-                        android:textSize="16sp"
+                        android:textSize="17sp"
                         android:textStyle="bold" />
 
                     <TextView
@@ -207,7 +200,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/section_quick"
                         android:textColor="@color/text"
-                        android:textSize="16sp"
+                        android:textSize="17sp"
                         android:textStyle="bold" />
 
                     <TextView
@@ -252,7 +245,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/section_list"
                         android:textColor="@color/text"
-                        android:textSize="16sp"
+                        android:textSize="17sp"
                         android:textStyle="bold" />
 
                     <TextView
@@ -399,7 +392,7 @@
                             android:layout_height="wrap_content"
                             android:text="07:30"
                             android:textColor="@color/primary"
-                            android:textSize="40sp"
+                            android:textSize="42sp"
                             android:textStyle="bold" />
 
                         <TextView
@@ -434,7 +427,7 @@
                     android:layout_marginTop="24dp"
                     android:text="提醒时间"
                     android:textColor="@color/text"
-                    android:textSize="16sp"
+                    android:textSize="17sp"
                     android:textStyle="bold" />
 
                 <LinearLayout
@@ -476,7 +469,7 @@
                     android:layout_marginTop="24dp"
                     android:text="出门主动提醒（断开 WiFi）"
                     android:textColor="@color/text"
-                    android:textSize="16sp"
+                    android:textSize="17sp"
                     android:textStyle="bold" />
 
                 <LinearLayout
@@ -594,7 +587,7 @@
                     android:layout_marginTop="24dp"
                     android:text="@string/update_section_title"
                     android:textColor="@color/text"
-                    android:textSize="16sp"
+                    android:textSize="17sp"
                     android:textStyle="bold" />
 
                 <LinearLayout
@@ -609,7 +602,7 @@
                         android:id="@+id/tv_update_version"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="当前版本：1.6"
+                        android:text="当前版本：1.7"
                         android:textColor="@color/text"
                         android:textSize="14sp" />
 

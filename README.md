@@ -2,7 +2,29 @@
 
 包名：`com.nih.outingreminder`　应用名：出门物品提醒
 targetSdk 34 / compileSdk 34 / minSdk 21，目标平台 Android 14，旧机（API 21+）仍可安装。
-当前版本：**v1.4（versionCode 5）**，设计方案见 `~/workspace/your_files/出门提醒-UI设计方案.md`（文末 v1.4 附录）。
+当前版本：**v1.5（versionCode 6）**，设计方案见 `~/workspace/your_files/出门提醒-UI设计方案.md`（文末 v1.5 附录）。
+
+## v1.5 改动：圆形加号改到底部中间
+
+只改 FAB 位置，不改功能和样式：
+
+- FAB（`btn_add_fab`，56dp 圆形、玻璃 `fab_bg`、白色 + 号 28sp、elevation 6dp）
+  从右下角（`bottom|end`，marginEnd 16dp）改到屏幕底部正中间
+  （`bottom|center_horizontal`，去掉 marginEnd），marginBottom 96dp 不变，
+  仍悬于 64dp 高的悬浮玻璃底导航之上，不遮住底导航的“清单 / 提醒”两个按钮，
+  也不遮住清单内容（内容区底部 padding 112dp）。
+- 撤销条冲突处理：FAB 移到中间后与删除撤销条同一高度（撤销条 marginBottom 104dp），
+  撤销条出现时会先收起 FAB，优先保证撤销条（文字 + “撤销”按钮）完整可见、可点；
+  撤销条 5 秒消失或点“撤销”后，按当前页面恢复 FAB（仅清单页显示）。
+  点 FAB 的行为不变：轻微弹性缩放 + 打开添加物品 Bottom Sheet。
+- **Release 说明**：仓库与 Release v1.4 已于 2026-12-11 建好并发布
+  （https://github.com/AIGC66/outing-reminder/releases/tag/v1.4，
+  附件 outing-reminder-v1.4.apk），远程更新链路已打通；
+  但 MCP 没有创建 Release / 上传附件的工具，所以 Release v1.5 还没建，
+  App 内更新要等 Release v1.5 发布后才能收到 v1.5，v1.5 本身仍需手动装一次。
+  仓库根目录 `version.json` 已更新为 versionCode 6 / versionName 1.5，
+  apkUrl 指向 `releases/download/v1.5/outing-reminder-v1.5.apk`（英文文件名，
+  中文名在 GitHub 网页上传会被改成 default.apk）。
 
 ## v1.4 新功能：远程更新（不用再手动传 APK）
 

@@ -137,8 +137,15 @@ public class MainActivity extends Activity {
     private final Runnable hideUndoRunnable = new Runnable() {
         @Override public void run() {
             findViewById(R.id.undo_bar).setVisibility(View.GONE);
+            restoreFab();
         }
     };
+
+    // v1.5：FAB 在底部中间，与撤销条同一高度。撤销条出现时先收起 FAB，优先保证
+    // 撤销条（文字 + “撤销”按钮）完整可见、可点；撤销条消失后按当前页面恢复 FAB。
+    private void restoreFab() {
+        btnFab.setVisibility(pageList.getVisibility() == View.VISIBLE ? View.VISIBLE : View.GONE);
+    }
     private boolean suppressSwitchCallback = false;
     private boolean firstRefresh = true;
 
@@ -216,6 +223,7 @@ public class MainActivity extends Activity {
         findViewById(R.id.btn_undo).setOnClickListener(v -> {
             undoHandler.removeCallbacks(hideUndoRunnable);
             findViewById(R.id.undo_bar).setVisibility(View.GONE);
+            restoreFab();
             if (deletedItem != null) {
                 int pos = Math.min(Math.max(deletedPos, 0), items.size());
                 items.add(pos, deletedItem);
@@ -939,6 +947,7 @@ public class MainActivity extends Activity {
         TextView tvUndo = findViewById(R.id.tv_undo_text);
         tvUndo.setText("已删除「" + item.name + "」");
         findViewById(R.id.undo_bar).setVisibility(View.VISIBLE);
+        btnFab.setVisibility(View.GONE); // v1.5：撤销条出现时收起底部中间的 FAB
         undoHandler.removeCallbacks(hideUndoRunnable);
         undoHandler.postDelayed(hideUndoRunnable, 5000);
     }
